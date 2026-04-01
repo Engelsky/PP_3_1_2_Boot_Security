@@ -153,6 +153,17 @@
             outline: none;
         }
 
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-group small {
+            color: #6b7280;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
         .roles-box {
             display: flex;
             flex-direction: column;
@@ -250,27 +261,28 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>Name</label>
-                    <input type="text" th:field="*{name}">
+                    <input type="text" th:field="*{name}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Last name</label>
-                    <input type="text" th:field="*{lastName}">
+                    <input type="text" th:field="*{lastName}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" th:field="*{email}">
+                    <input type="email" th:field="*{email}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Username</label>
-                    <input type="text" th:field="*{username}">
+                    <input type="text" th:field="*{username}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" th:field="*{password}">
+                    <input type="password" th:field="*{password}" required>
+                    <small>Пароль будет захеширован в сервисном слое перед сохранением пользователя.</small>
                 </div>
 
                 <div class="form-group">

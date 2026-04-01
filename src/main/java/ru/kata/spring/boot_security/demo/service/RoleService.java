@@ -8,4 +8,6 @@ import java.util.Set;
 public interface RoleService {
     List<Role> findAll();
     Set<Role> findByIds(Set<Long> ids);
+
+    Role findOrCreateByName(String roleName);
 }

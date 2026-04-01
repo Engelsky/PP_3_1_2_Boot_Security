@@ -33,6 +33,12 @@
             margin-bottom: 24px;
         }
 
+        .subtitle {
+            margin: 0 0 24px;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(250px, 1fr));
@@ -54,6 +60,17 @@
             border: 1px solid #d1d5db;
             border-radius: 10px;
             outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .form-group small {
+            color: #6b7280;
+            font-size: 12px;
+            line-height: 1.4;
         }
 
         .roles-box {
@@ -96,12 +113,17 @@
             background: #e5e7eb;
             color: #111827;
         }
+
+        .btn:hover {
+            opacity: 0.95;
+        }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="card">
         <h1>Edit user</h1>
+        <p class="subtitle">Измените данные пользователя и обязательно задайте пароль заново.</p>
 
         <form th:action="@{/admin/update}" th:object="${user}" method="post">
             <input type="hidden" th:field="*{id}"/>
@@ -109,27 +131,28 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>Name</label>
-                    <input type="text" th:field="*{name}">
+                    <input type="text" th:field="*{name}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Last name</label>
-                    <input type="text" th:field="*{lastName}">
+                    <input type="text" th:field="*{lastName}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" th:field="*{email}">
+                    <input type="email" th:field="*{email}" required>
                 </div>
 
                 <div class="form-group">
                     <label>Username</label>
-                    <input type="text" th:field="*{username}">
+                    <input type="text" th:field="*{username}" required>
                 </div>
 
                 <div class="form-group">
-                    <label>New password</label>
-                    <input type="password" th:field="*{password}">
+                    <label>Password</label>
+                    <input type="password" th:field="*{password}" required>
+                    <small>При редактировании пользователя пароль нужно ввести заново</small>
                 </div>
 
                 <div class="form-group">

@@ -37,25 +37,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void save(User user) {
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        encodePassword(user);
         userRepository.save(user);
     }
 
     @Override
     public void update(User user) {
-        User existingUser = findById(user.getId());
-
-        existingUser.setName(user.getName());
-        existingUser.setLastName(user.getLastName());
-        existingUser.setEmail(user.getEmail());
-        existingUser.setUsername(user.getUsername());
-        existingUser.setRoles(user.getRoles());
-
-        if (user.getPassword() != null &&  !user.getPassword().isBlank()) {
-            existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
-        }
-
-        userRepository.save(existingUser);
+        encodePassword(user);
+        userRepository.save(user);
     }
 
     @Override
@@ -65,9 +54,22 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
+    public boolean existsByUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public User loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException(
                         "User with username " + username + " not found!"));
+    }
+
+    private void encodePassword(User user) {
+        if (user.getPassword() == null || user.getPassword().isBlank()) {
+            throw new IllegalArgumentException("User password must not be null or blank!");
+        }
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
     }
 }
