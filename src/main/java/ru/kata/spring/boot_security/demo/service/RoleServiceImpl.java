@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 
 @Service
+@Transactional
 public class RoleServiceImpl implements RoleService {
     private final RoleRepository roleRepository;
 
@@ -30,5 +31,11 @@ public class RoleServiceImpl implements RoleService {
             return new HashSet<>();
         }
         return new HashSet<>(roleRepository.findAllById(ids));
+    }
+
+    @Override
+    public Role findOrCreateByName(String roleName) {
+        return roleRepository.findByName(roleName)
+                .orElseGet(() -> roleRepository.save(new Role(roleName)));
     }
 }

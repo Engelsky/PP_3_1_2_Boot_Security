@@ -11,4 +11,5 @@ public interface UserService extends UserDetailsService {
     void save(User user);
     void update(User user);
     void deleteById(Long id);
+    boolean existsByUsername(String username);
 }
