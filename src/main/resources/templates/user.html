@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"
       xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>User page</title>
@@ -24,11 +23,9 @@
 
 <nav class="navbar navbar-dark bg-dark justify-content-between">
     <span class="navbar-text text-white">
-        <strong th:text="${user.email}">user@mail.ru</strong>
+        <strong id="currentUserEmail">user@mail.ru</strong>
         with roles:
-        <span th:each="role, iter : ${user.roles}">
-            <span th:text="${#strings.replace(role.name, 'ROLE_', '')}">USER</span><span th:if="${!iter.last}"> </span>
-        </span>
+        <span id="currentUserRoles">USER</span>
     </span>
 
     <form th:action="@{/logout}" method="post" class="mb-0">
@@ -46,9 +43,9 @@
                     User
                 </a>
 
-                <a sec:authorize="hasRole('ADMIN')"
+                <a id="adminMenuItem"
                    th:href="@{/admin}"
-                   class="list-group-item list-group-item-action">
+                   class="list-group-item list-group-item-action d-none">
                     Admin
                 </a>
             </div>
@@ -74,20 +71,7 @@
                             <th>Role</th>
                         </tr>
                         </thead>
-                        <tbody>
-                        <tr>
-                            <td th:text="${user.id}">1</td>
-                            <td th:text="${user.name}">John</td>
-                            <td th:text="${user.lastName}">Doe</td>
-                            <td th:text="${user.email}">john@mail.ru</td>
-                            <td th:text="${user.username}">john</td>
-                            <td>
-                                <span th:each="role, iter : ${user.roles}">
-                                    <span th:text="${#strings.replace(role.name, 'ROLE_', '')}">USER</span><span th:if="${!iter.last}"> </span>
-                                </span>
-                            </td>
-                        </tr>
-                        </tbody>
+                        <tbody id="userTableBody"></tbody>
                     </table>
                 </div>
             </div>
@@ -95,6 +79,8 @@
 
     </div>
 </div>
+
+<script th:src="@{/js/user.js}"></script>
 
 </body>
 </html>
